@@ -1,0 +1,56 @@
+ตัวละคคร พ่อม๊ด
+	double getMaxHp()คืนค่าเป้นตัวเลขพลังชีวิต
+	int getLevel()คืนค่าเป้นเลเวล
+	double getHp()คืนค่าพลังชีวิตปัจจุบัน
+	void levelUp()เพิ่มเวลและรีเซ็ตพลังชีวิตและมานาเต็มร้อย
+	void equipWand(Wand w)สวมใส่อาวุธ
+	Wand unequip()ถ้ามี คืนอุปกรณ์ที่ถอดออก ถ้าไม่ได้ถืออะไร คืน null
+	double getDmg()คืนค่าพลังโจทตีปัจจุบัน ถ้าไม่มีอาวุธจะเป็นการโจทตีพื้นฐาน
+	void increaseSpeedRun()เพิ่มความเร็วการวิ่งแล้วลดลง
+	void takeHit(double dmg)รับดาเมจจากคนอื่นแล้วลดพลังชีวิต ถ้ามีinvisibleก็ไม่รับดาเมจ ถ้ามีโลกให้ลดโล่ก่อนเลือด
+	void addShield(double amount)รับโล่จากHealer
+	void restoreHp(double amount)เพิ่มพลังชีวิตตามที่รับเข้ามา
+	void castSpell(Character target) //specialAttack สกิลเสริมพลังโจทตี ร้อยละ150ของgetDmg() และใช้มานาของตัวละคร target.takeHit(1.5 × getDmg())
+	void useUltimate(Character target) target.takeHit(wand.ultimateSkill())
+ 	void invisible() ลบล้างผลการโจทตีทั้งหมด คือไม่รับดาเมจ และตั้งสถานะไม่รับดาเมจ 1 ครั้งต่อรอบ
+Wand()
+	void levelUp()เพิ่มเลเวลและเพิ่มพลังโจทตี
+	double getDmg()คืนค่าพลังโจมตีของอาวุธ
+	double ultimateSkill(Character target) เสริมพลัง ร้อยละ500ของgetDmg() 	double getMaxHp()
+	int getLevel()
+	double getHp()
+	void levelUp()
+	void equipSword(Sword s)
+	Sword unequip()ถ้ามี คืนอุปกรณ์ที่ถอดออก ถ้าไม่ได้ถืออะไร คืน null
+	double getDmg()ถ้าไม่มีอาวุธจะเป็นการโจทตีพื้นฐาน
+	void increaseSpeedRun()
+	void takeHit(double dmg) ถ้ามีโล่ให้ลดโล่ก่อนเลือด ถ้าโล่หมดก็ให้เอาดาเมจที่เหลือไปคำนวนกับblock ถ้ามีblockให้คำนวณดาเมจที่เหลือแล้วลดพลังชีวิต ถ้าไม่มีทั้งคู่ก็เข้าเลือดเต็ม ๆ
+	void addShield(double amount)รับโล่จากHealer
+	void restoreHp(double amount)เพิ่มพลังชีวิตตามที่รับเข้ามา
+	void dash(Character target) //specialAttackสกิลเสริมพลังโจทตี ร้อยละ150ของgetDmg() target.takeHit(1.5 × getDmg())
+	void block() ดาเมจที่รับเข้ามาเหลือ 70% ของค่าที่เข้ามา มีผล 1 ครั้งต่อรอบเฉกเช่นinvisible()
+	void useUltimate(Character target) ถ้ามี Sword: target.takeHit(sword.ultimateSkill())
+Sword()
+	void levelUp()เพิ่มพลังโจทดี
+	double getDmg()
+	double ultimateSkill(Character target) เสริมพลัง ร้อยละ500ของgetDmg()
+ตัวละคคร ฮีลเลอร์
+	double getMaxHp()
+	int getLevel()
+	double getHp()
+	voi levelUp()
+	equipHealerWand(HealerWand hw)ไมม่มีอาวุธให้ใส่ ให้ถือไม้กายสิทธิ์เท่าน้น
+	HealerWand unequip()ถ้ามี คืนอุปกรณ์ที่ถอดออก ถ้าไม่ได้ถืออะไร คืน null
+	double getDmg()คืนค่าคงที่ไม่เปลี่ยนตามเลเวล
+	void increaseSpeedRun()
+	void takeHit(double dmg) รับดาเมจจากคนอื่นแล้วลดพลังชีวิต ถ้ามีโลกให้ลดโล่ก่อนเลือด
+
+	void addShield(double amount)รับโล่จากHealer
+	void restoreHp(double amount)เพิ่มพลังชีวิตตามที่รับเข้ามา
+	void giveShield(Character target)มอบโล่ป้องกันดาเมจที่จะเพิ่มขึ้นเรื่อย ๆ ตามเลเวล target.addShield(ค่าที่ขึ้นกับเลเวลของ Healer)
+	void healAllies(Character target)   target.restoreHp(hw.getHealAmount())
+  	void resetToMaxHp(Character target)  target.restoreHp(target.getMaxHp())
+HealerWand()
+	void levelUp()
+	double getHealAmount() คำนวณค่าการฮีลพลังชีวิตปัจจุบัน
+
